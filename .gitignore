@@ -1,0 +1,19 @@
+
+# Datasets are downloaded separately and never committed (size + license terms)
+data/
+ 
+# Trained weights and exported models can be hundreds of MB
+models/
+*.pt
+*.onnx
+*.hef
+ 
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+ 
+# Experiment outputs
+runs/
+ 
