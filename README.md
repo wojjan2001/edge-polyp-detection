@@ -52,6 +52,19 @@ and committed to the repository, so every experiment uses the same split.
 
 - Kvasir-SEG does not include patient identifiers. Images from the same
   examination may appear in different splits, which can inflate test results.
+  
+## Results
+
+Validation set (150 images, 158 polyps). Test set results will be reported
+once, for the final model only.
+
+| Model | Precision | Recall | mAP50 | mAP50-95 | Inference (T4 GPU) |
+| --- | --- | --- | --- | --- | --- |
+| YOLOv8n baseline | 0.909 | 0.867 | 0.931 | 0.774 | 2.8 ms |
+
+Training: COCO-pretrained weights, 640 px input, up to 100 epochs with early
+stopping (patience 20), vertical flip augmentation (endoscopy has no
+canonical orientation).
 
 ## Citation
 
