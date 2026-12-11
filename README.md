@@ -23,6 +23,7 @@ Work in progress. Week 1: repository setup and dataset exploration.
 edge-polyp-detection/
 ├── data/        # datasets (not tracked, see below)
 ├── notebooks/   # exploration and experiments
+├── splits/      # train,test,val txt files
 ├── src/         # source code
 └── README.md
 ```
@@ -30,10 +31,27 @@ edge-polyp-detection/
 ## Data
 
 This project uses the public [Kvasir-SEG](https://datasets.simula.no/kvasir-seg/)
-dataset. It is not included in the repository. Download `kvasir-seg.zip`
-and extract it to `data/kvasir-seg/`.
+dataset. It is not included in the repository. Download and extract:
 
-No patient data other than the public datasets listed here is used.
+- `kvasir-seg.zip` → `data/kvasir-seg/`
+- `kvasir-sessile.zip` → `data/kvasir-sessile/`
+
+Kvasir-Sessile is a subset of Kvasir-SEG (196 images of sessile polyps).
+It is used for stratified splitting and a separate sensitivity analysis,
+not as an independent test set.
+
+No patient data other than the public datasets listed here is used
+
+### Splits
+
+The dataset is split 70/15/15 (700/150/150 images), stratified by sessile
+polyp type, with a fixed random seed. Split files are stored in `splits/`
+and committed to the repository, so every experiment uses the same split.
+
+## Limitations
+
+- Kvasir-SEG does not include patient identifiers. Images from the same
+  examination may appear in different splits, which can inflate test results.
 
 ## Citation
 
