@@ -15,7 +15,7 @@ from src.yolo_format import export_split, write_dataset_yaml
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--data-dir", type=Path, default=Path("data/kvasir-seg"),
+        "--data-dir", type=Path, default=Path("data/Kvasir-SEG"),
         help="Extracted Kvasir-SEG folder (with images/ and kavsir_bboxes.json)",
     )
     parser.add_argument(
