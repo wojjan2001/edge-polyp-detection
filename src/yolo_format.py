@@ -7,6 +7,7 @@ from src.kvasir_seg import valid_boxes
 from src.preprocessing import find_scope_guide, mask_region
 
 POLYP_CLASS_ID = 0
+CLASS_NAMES = {POLYP_CLASS_ID: "polyp"}
 
 
 def to_yolo_line(box: dict, image_width_px: int, image_height_px: int) -> str:
@@ -60,3 +61,20 @@ def export_split(
         counts["images"] += 1
         counts["boxes"] += len(yolo_lines)
     return counts
+
+def write_dataset_yaml(output_dir: Path) -> Path:
+    """Write the YOLO dataset config next to the exported data and return its path."""
+    # An absolute path avoids Ultralytics resolving a relative one against its own
+    # datasets folder, which differs between the laptop and Colab
+    dataset_root = output_dir.resolve().as_posix()
+    class_lines = "\n".join(f"  {class_id}: {name}" for class_id, name in CLASS_NAMES.items())
+
+    yaml_path = output_dir / "dataset.yaml"
+    yaml_path.write_text(
+        f"path: {dataset_root}\n"
+        "train: images/train\n"
+        "val: images/val\n"
+        "test: images/test\n"
+        f"names:\n{class_lines}\n"
+    )
+    return yaml_path

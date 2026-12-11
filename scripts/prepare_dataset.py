@@ -9,7 +9,7 @@ import shutil
 from pathlib import Path
 from src.kvasir_seg import load_bboxes
 from src.splits import load_splits
-from src.yolo_format import export_split
+from src.yolo_format import export_split, write_dataset_yaml
 
 
 def parse_args() -> argparse.Namespace:
@@ -50,7 +50,9 @@ def main(args: argparse.Namespace) -> None:
         for count_name, value in counts.items():
             total_counts[count_name] += value
     print(f"total: {total_counts}")
-
+    
+    yaml_path = write_dataset_yaml(args.output_dir)
+    print(f"Dataset config written to {yaml_path}")
 
 if __name__ == "__main__":
     main(parse_args())
