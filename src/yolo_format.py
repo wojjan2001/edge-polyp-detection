@@ -36,8 +36,6 @@ def export_split(
     images_out_dir.mkdir(parents=True, exist_ok=True)
     labels_out_dir.mkdir(parents=True, exist_ok=True)
 
-    masked_images = []
-
     counts = {"images": 0, "boxes": 0, "masked": 0}
     for image_id in image_ids:
         entry = bboxes[image_id]
@@ -50,7 +48,6 @@ def export_split(
                 shutil.copy2(source_path, target_path)
             else:
                 mask_region(image, scope_guide_region).save(target_path, quality=MASKED_JPEG_QUALITY)
-                masked_images.append(target_path)
                 counts["masked"] += 1
 
         # Degenerate boxes are dropped here, so they never reach training or evaluation
@@ -62,4 +59,4 @@ def export_split(
 
         counts["images"] += 1
         counts["boxes"] += len(yolo_lines)
-    return counts, masked_images
+    return counts
