@@ -45,7 +45,7 @@ This project uses the public [Kvasir-SEG](https://datasets.simula.no/kvasir-seg/
 dataset. It is not included in the repository. Download and extract:
 
 - `kvasir-seg.zip` → `data/kvasir-seg/`
-- `kvasir-sessile.zip` → `data/kvasir-sessile/`
+- `kvasir-sessile.zip` → `data/sessile-main-Kvasir-SEG/`
 
 Kvasir-Sessile is a subset of Kvasir-SEG (196 images of sessile polyps).
 It is used for stratified splitting and a separate sensitivity analysis,
